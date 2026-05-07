@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&family=Caveat:wght@400;700&display=swap');
+
+:root {
+  --bg-color: #3d3d3d;
+  --paper-color: #ffffff;
+  --text-color: #333333;
+  --highlight-color: #fff9a3;
+  --sticky-color: #fff8d6;
+  --accent-color: #008080; /* Teal for some elements */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-color);
+  background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png'); /* Subtle concrete texture */
+}
+
+.resume-container {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--paper-color);
+  padding: 60px 80px; /* Increased side padding for better readability on wide screens */
+  box-shadow: none;
+  position: relative;
+  background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.header-section {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 60px;
+  position: relative;
+  min-height: 220px;
+}
+
+.profile-pic-container {
+  position: relative;
+  width: 180px;
+  height: 220px;
+  background: white;
+  padding: 10px;
+  padding-bottom: 30px;
+  box-shadow: 2px 5px 15px rgba(0,0,0,0.3);
+  transform: rotate(-3deg);
+  z-index: 10;
+  border: 1px solid #ddd;
+}
+
+.paperclip {
+  position: absolute;
+  top: -15px;
+  left: 80px;
+  width: 30px;
+  height: 60px;
+  z-index: 20;
+  transform: rotate(10deg);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.profile-pic-container::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 20%;
+  width: 60px;
+  height: 25px;
+  background: rgba(255, 255, 200, 0.4); /* Washi tape look */
+  transform: rotate(-15deg);
+  z-index: 11;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.profile-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.header-info {
+  flex: 1;
+  z-index: 1;
+}
+
+.name-title {
+  font-size: 2.8rem;
+  margin: 0;
+  font-weight: 700;
+  color: #444;
+  letter-spacing: -1px;
+}
+
+.tagline {
+  font-size: 1rem;
+  color: #555;
+  margin: 10px 0;
+  max-width: 800px; /* Allow tagline to be wider on larger screens */
+  line-height: 1.6;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  border: 2px solid #444;
+  padding: 15px;
+  margin-top: 20px;
+  font-size: 0.85rem;
+  position: relative;
+  background: white;
+  box-shadow: 2px 2px 0px #333;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0;
+}
+
+.qr-code {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 65px;
+  height: 65px;
+  border: 1px solid #eee;
+  padding: 5px;
+}
+
+.highlight-heading {
+  font-family: 'Kalam', cursive;
+  font-size: 2.2rem;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 25px;
+  z-index: 1;
+}
+
+.highlight-heading::before {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: -5px;
+  width: 110%;
+  height: 35%;
+  background: var(--highlight-color);
+  z-index: -1;
+  transform: rotate(-1.5deg);
+  border-radius: 20% 80% 20% 80% / 80% 20% 80% 20%;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr; /* Slightly adjusted ratio */
+  gap: 80px; /* More breathing room for full width */
+}
+
+.work-item {
+  margin-bottom: 25px;
+}
+
+.work-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.work-role {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.work-list {
+  padding-left: 18px;
+  font-size: 0.88rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+.work-list li {
+  margin-bottom: 10px;
+}
+
+.competency-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-top: 10px;
+}
+
+.icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 0.72rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: white;
+}
+
+.sticky-note {
+  background-color: var(--sticky-color);
+  padding: 30px 20px;
+  width: 220px;
+  box-shadow: 5px 5px 20px rgba(0,0,0,0.1);
+  position: relative;
+  transform: rotate(1.5deg);
+  margin-top: 30px;
+}
+
+.sticky-note::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  background: #ff4d4d;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+.sticky-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #4a401c;
+  text-align: center;
+}
+
+.portfolio-list {
+  list-style: none;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.portfolio-list li {
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.portfolio-list li::before {
+  content: '•';
+  color: #888;
+}
+
+.side-note {
+  position: absolute;
+  right: 20px; /* Brought inside the viewport */
+  top: 45%;
+  transform: rotate(-90deg) translateY(50%); /* Adjusted transform for better placement */
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  color: #006666;
+  width: 400px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.arrow-svg {
+  position: absolute;
+  right: 120px; /* Moved left to align with side note */
+  top: 50%;
+  width: 60px;
+  height: 120px;
+  transform: rotate(15deg);
+}
+
+.references-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+  font-size: 0.9rem;
+}
+
+.ref-name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.ref-title {
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.ref-contact {
+  font-size: 0.85rem;
+  color: #444;
+}
+
+.education-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.education-school {
+  font-weight: 500;
+}
+
+.education-info {
+  text-align: right;
+  color: #666;
+  font-weight: 600;
+}
+
+.footer-link {
+  position: absolute;
+  bottom: 40px;
+  right: 50px;
+  font-family: 'Caveat', cursive;
+  color: #006666;
+  font-size: 1.4rem;
+  transform: rotate(-3deg);
+}
+
+.header-section::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: -80px;
+  width: calc(100% + 160px);
+  height: 320px;
+  background: white;
+  z-index: 0;
+  background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 90%, 
+    99% 91%, 98% 89%, 97% 92%, 96% 88%, 95% 93%, 94% 89%, 93% 94%, 92% 90%, 91% 95%, 90% 91%, 
+    89% 96%, 88% 90%, 87% 95%, 86% 89%, 85% 94%, 84% 91%, 83% 96%, 82% 90%, 81% 95%, 80% 88%, 
+    79% 93%, 78% 89%, 77% 95%, 76% 91%, 75% 96%, 74% 90%, 73% 94%, 72% 88%, 71% 95%, 70% 89%, 
+    69% 96%, 68% 91%, 67% 94%, 66% 90%, 65% 96%, 64% 89%, 63% 95%, 62% 91%, 61% 96%, 60% 90%, 
+    59% 94%, 58% 88%, 57% 95%, 56% 89%, 55% 96%, 54% 91%, 53% 94%, 52% 90%, 51% 96%, 50% 89%, 
+    49% 95%, 48% 91%, 47% 96%, 46% 90%, 45% 94%, 44% 88%, 43% 95%, 42% 89%, 41% 96%, 40% 91%, 
+    39% 94%, 38% 90%, 37% 96%, 36% 89%, 35% 95%, 34% 91%, 33% 96%, 32% 90%, 31% 94%, 30% 88%, 
+    29% 95%, 28% 89%, 27% 96%, 26% 91%, 25% 94%, 24% 90%, 23% 96%, 22% 89%, 21% 95%, 20% 91%, 
+    19% 96%, 18% 90%, 17% 94%, 16% 88%, 15% 95%, 14% 89%, 13% 96%, 12% 91%, 11% 94%, 10% 90%, 
+    9% 96%, 8% 89%, 7% 95%, 6% 91%, 5% 96%, 4% 90%, 3% 94%, 2% 88%, 1% 95%, 0% 90%
+  );
+}
